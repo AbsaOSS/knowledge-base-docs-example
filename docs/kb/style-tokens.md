@@ -7,7 +7,7 @@ section: Publish Your Docs
 # Style tokens
 
 Packaged docs must look consistent with the Knowledge Base. Normative source:
-[STYLE_GUIDE.md](https://github.com/AbsaOSS/knowledge-base/blob/v1.3.1/contract/STYLE_GUIDE.md).
+[STYLE_GUIDE.md](https://github.com/AbsaOSS/knowledge-base/blob/v1.4.0/contract/STYLE_GUIDE.md).
 (Single-page docs get their styling from the action.)
 
 ## Required tokens

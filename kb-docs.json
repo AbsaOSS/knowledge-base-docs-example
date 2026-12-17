@@ -109,9 +109,21 @@
           "section": "Run a Knowledge Base"
         },
         {
+          "title": "MCP server for AI agents",
+          "path": "docs/kb/mcp/index.html",
+          "order": 46,
+          "section": "Run a Knowledge Base"
+        },
+        {
           "title": "Web fragment embedding",
           "path": "docs/kb/embedding/index.html",
           "order": 60,
+          "section": "Embed in a Host App"
+        },
+        {
+          "title": "Telemetry for host shells",
+          "path": "docs/kb/telemetry/index.html",
+          "order": 62,
           "section": "Embed in a Host App"
         },
         {
