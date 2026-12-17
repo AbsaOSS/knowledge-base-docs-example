@@ -47,7 +47,7 @@ Multiple docs go in the same list. Add `icon` and `tags` where useful.
 | `md` | yes | Path to the Markdown file, relative to the repo root. Must exist in the checkout. |
 | `title` | yes | Catalog card and masthead title. At most 128 characters. Becomes the app `name`. |
 | `description` | yes | One sentence for the card. 10–280 characters. |
-| `slug` | yes | Lowercase kebab-case, 2–32 characters. Becomes the URL `/knowledge-base/{slug}/` and must be unique across the whole Knowledge Base, so prefix it with your service name. |
+| `slug` | yes | Lowercase kebab-case, 2–32 characters. Becomes the URL `/knowledge-base/{slug}/` and must be unique across the whole Knowledge Base, so prefix it with your service name. `mcp` is reserved. |
 | `icon` | no | One of the [icon set](manifest.md#icon-set). Default `book-open`. |
 | `tags` | no | Up to 5 short strings. |
 

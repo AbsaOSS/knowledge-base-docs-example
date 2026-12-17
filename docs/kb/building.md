@@ -38,6 +38,7 @@ Other environment variables:
 |---|---|
 | `GITHUB_TOKEN` | Auth for fetching Release artifacts. |
 | `KB_REGISTRY` | Registry file to build from. Default `apps.json`. See [Registry](registry.md). |
+| `KB_TELEMETRY`, `KB_TELEMETRY_CONFIG`, `KB_SHELL_ADAPTER` | Optional host-shell telemetry, off by default. See [Telemetry](telemetry.md). |
 
 The URL prefix `knowledge-base` is **not** configurable. nginx and the gateway route
 patterns hard-code the same string.
@@ -58,6 +59,7 @@ strict mode by design.
 3. Hoist inline `<script>` bodies into `_kb-inline/*.js` files.
 4. Copy non-HTML assets; wrap sub-app CSS in the `kb-app` layer.
 5. Build the static site into `dist/`.
+6. Write the page manifest `dist/_kb/pages.json`, the input of the [MCP server](mcp.md)'s search index.
 
 ## Output
 
@@ -67,6 +69,7 @@ strict mode by design.
 |---|---|
 | `style.css` | The Knowledge Base stylesheet under a stable name. Pages inline it themselves. |
 | `kb-build.json` | Provenance: what the build was assembled from. |
+| `_kb/pages.json` | Every published page and the app it belongs to. |
 
 `kb-build.json` looks like this:
 

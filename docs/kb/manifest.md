@@ -9,8 +9,8 @@ section: Publish Your Docs
 Every app the Knowledge Base serves is a directory in `kb-docs.tar.gz` plus an entry in
 `kb-docs.json`. A repo publishing one docs site lists one app; a repo publishing several
 Markdown docs lists several. Normative sources:
-[ARTIFACT.md](https://github.com/AbsaOSS/knowledge-base/blob/v1.3.1/contract/ARTIFACT.md) and
-[kb-docs.schema.json](https://github.com/AbsaOSS/knowledge-base/blob/v1.3.1/contract/kb-docs.schema.json).
+[ARTIFACT.md](https://github.com/AbsaOSS/knowledge-base/blob/v1.4.0/contract/ARTIFACT.md) and
+[kb-docs.schema.json](https://github.com/AbsaOSS/knowledge-base/blob/v1.4.0/contract/kb-docs.schema.json).
 
 ```json
 {
@@ -47,7 +47,7 @@ No other top-level fields are allowed by the schema.
 
 | Field | Required | Default | Rules |
 |---|---|---|---|
-| `slug` | yes | — | `^[a-z0-9]+(-[a-z0-9]+)*$`, 2–32 characters. Names the archive directory and the URL `/knowledge-base/{slug}/`. Unique across the whole Knowledge Base; prefix it with your service name. |
+| `slug` | yes | — | `^[a-z0-9]+(-[a-z0-9]+)*$`, 2–32 characters. Names the archive directory and the URL `/knowledge-base/{slug}/`. Unique across the whole Knowledge Base; prefix it with your service name. `mcp` is reserved (it is the [MCP endpoint](mcp.md)). |
 | `name` | yes | — | 2–64 characters. Shown on the card and in the masthead. |
 | `description` | yes | — | 10–280 characters. One sentence, shown on the card. |
 | `entryPoint` | no | `index.html` | Landing page relative to `<slug>/`. Relative, forward-slashed, no `..`. |

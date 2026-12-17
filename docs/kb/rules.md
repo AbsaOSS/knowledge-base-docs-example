@@ -8,7 +8,7 @@ section: Publish Your Docs
 
 Every requirement a published site is checked against has an ID. A finding names one
 ID. The normative list is
-[RULES.md](https://github.com/AbsaOSS/knowledge-base/blob/v1.3.1/contract/RULES.md).
+[RULES.md](https://github.com/AbsaOSS/knowledge-base/blob/v1.4.0/contract/RULES.md).
 
 **Severity:**
 

@@ -41,7 +41,7 @@ the mirror needs none of these inputs.
   build:
     uses: AbsaOSS/knowledge-base/.github/workflows/build-image.yml@v1
     with:
-      kb-ref: v1.3.1
+      kb-ref: v1.4.0
       registry: apps.json
       image-name: artifactory.example.com/docker-local/knowledge-base
       registry-host: artifactory.example.com
@@ -67,9 +67,30 @@ Behind a TLS-intercepting proxy the image build's `apk upgrade` fails with
   `docker build --build-arg TRUSTED_SSL_CERTS=./my-certs .`. Every file is appended to the
   system CA bundle before `apk` runs; the certificates stay in the image.
 
+## MCP image Python dependencies
+
+With an [MCP image](mcp.md), its Python dependencies need a mirror too:
+
+```yaml
+    with:
+      python-index: https://artifactory.example.com/artifactory/api/pypi/pypi-remote/simple
+    secrets:
+      python-index-username: {% raw %}${{ secrets.ARTIFACTORY_USER }}{% endraw %}
+      python-index-token: {% raw %}${{ secrets.ARTIFACTORY_TOKEN }}{% endraw %}
+```
+
+| Input | Description |
+|---|---|
+| `python-index` | A PyPI simple index; empty means PyPI. An `http(s)` URL without credentials or whitespace. |
+| `python-index-username` / `python-index-token` (secrets) | Credentials, added to the URL by the workflow and handed to `docker build` as a BuildKit secret, so they are in no layer or image history. The username defaults to `__token__`. |
+
+The image installs from hash-pinned requirements exported from its lockfile, which name no
+index, with `--require-hashes`.
+
 ## What no input can cover
 
-- `docker build` pulls the nginx base image from Docker Hub by digest. Configure a
+- `docker build` pulls the nginx base image from Docker Hub by digest (and, for the MCP
+  image, `python` from Docker Hub and `uv` from `ghcr.io`). Configure a
   `registry-mirrors` entry in the runner's `/etc/docker/daemon.json`; the digest verifies
   the mirror served the same image.
 - `setup-node`'s npm cache uses GitHub's cache service, and the App token comes from

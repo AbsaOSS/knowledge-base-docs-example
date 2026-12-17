@@ -84,6 +84,11 @@ wildcard route does that. An Angular host also needs `"outputMode": "server"` an
 `"externalDependencies": ["web-fragments/gateway", "web-fragments/gateway/node", "htmlrewriter"]`
 in its build target.
 
+Same-page `#anchor` links in docs stay on the current route, so heading navigation works
+inside a fragment. To report readiness and usage to the host shell, see
+[Telemetry](telemetry.md). The web-fragments gateway cannot carry the
+[MCP endpoint](mcp.md#in-front-of-the-task); route it around the gateway.
+
 ## What to know when you publish docs
 
 Pages are re-hosted inside the host document, so [contract rules](rules.md) such as
