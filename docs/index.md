@@ -21,7 +21,7 @@ At build time it:
    host application as a web fragment.
 
 The output makes no third-party requests at runtime. This guide describes release
-**v1.3.1**.
+**v1.4.0**.
 
 ## Who this guide is for
 
@@ -31,7 +31,8 @@ The output makes no third-party requests at runtime. This guide describes releas
 | Publish your team's documentation to the Knowledge Base | [Choosing how to onboard](kb/onboarding.md) |
 | Check your docs against the contract | [Contract rules and the checker](kb/rules.md) |
 | Run your own Knowledge Base deployment | [Registry](kb/registry.md), [Building](kb/building.md), [Deployment](kb/deployment.md) |
-| Embed the Knowledge Base inside a host application | [Web fragment embedding](kb/embedding.md) |
+| Embed the Knowledge Base inside a host application | [Web fragment embedding](kb/embedding.md), [Telemetry](kb/telemetry.md) |
+| Let AI agents search the Knowledge Base | [MCP server](kb/mcp.md) |
 | Let an AI agent onboard a repo | [Agent skill](kb/agent-skill.md) |
 | Start a new docs site quickly | [Using the Docs Template](template.md) |
 

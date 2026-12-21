@@ -9,9 +9,9 @@ section: Run a Knowledge Base
 Deployment is deliberately **not** part of the Knowledge Base repository. A private
 **deployment repository** owns the production registry, the cloud account and the
 schedule; the Knowledge Base is the build tool it calls. Normative source:
-[DEPLOYMENT.md](https://github.com/AbsaOSS/knowledge-base/blob/v1.3.1/contract/DEPLOYMENT.md);
+[DEPLOYMENT.md](https://github.com/AbsaOSS/knowledge-base/blob/v1.4.0/contract/DEPLOYMENT.md);
 a copy-paste skeleton is in
-[`examples/deployment-repo/`](https://github.com/AbsaOSS/knowledge-base/tree/v1.3.1/examples/deployment-repo).
+[`examples/deployment-repo/`](https://github.com/AbsaOSS/knowledge-base/tree/v1.4.0/examples/deployment-repo).
 
 | | Knowledge Base (public) | Deployment repo (private) |
 |---|---|---|
@@ -72,7 +72,7 @@ jobs:
   build:
     uses: AbsaOSS/knowledge-base/.github/workflows/build-image.yml@v1
     with:
-      kb-ref: v1.3.1
+      kb-ref: v1.4.0
       registry: apps.json
       image-name: ghcr.io/your-org/knowledge-base
       image-tags: |
@@ -96,6 +96,9 @@ jobs:
 | `runs-on` | no | `ubuntu-latest` | A label, or a JSON array/object for several labels or a runner group. |
 | `npm-registry` | no | empty | See [Private networks](private-networks.md). |
 | `node-mirror` | no | empty | See [Private networks](private-networks.md). |
+| `telemetry` | no | `false` | Include the UI Watchtower integration and shell adapter. See [Telemetry](telemetry.md). |
+| `mcp-image-name` | no | empty | MCP server image to build and push from the same `dist/` and tags. Empty builds none; ignored without `image-name`. See [MCP server](mcp.md). |
+| `python-index` | no | empty | PyPI-compatible index for the MCP image's dependencies. See [Private networks](private-networks.md#mcp-image-python-dependencies). |
 
 ### Secrets
 
@@ -104,12 +107,16 @@ jobs:
 | `docs-token` | no | Token with `contents: read` on every registered docs repo. Falls back to `github.token`, which reads public repos only. |
 | `registry-username`, `registry-password` | no | Container registry login (username defaults to the actor). |
 | `npm-token`, `node-mirror-token`, `ca-certificates` | no | See [Private networks](private-networks.md). |
+| `python-index-username`, `python-index-token` | no | Credentials for `python-index` (username defaults to `__token__`), passed to the build as a BuildKit secret. |
 
 ### Outputs
 
 | Output | Description |
 |---|---|
 | `image` | The first pushed image reference, when one was pushed. |
+| `mcp-image` | The first pushed MCP image reference, when one was pushed. |
+
+With `mcp-image-name`, both images are built before either is pushed, and the first tag of both is pushed before any other tag. Deploy the pair by that first tag: an alias such as `latest` can differ between the two repositories after a failed run.
 
 ## Reading the docs repos: a GitHub App
 
@@ -142,4 +149,5 @@ artifact and shown in the job summary) records what each build used; see
 - [ ] `strict` is left at its default
 - [ ] Triggers: registry push, `repository_dispatch`, a schedule, manual
 - [ ] `concurrency` collapses a burst of publishes into one build
+- [ ] If you run the [MCP server](mcp.md): `mcp-image-name` set, both containers in one task at the same tag, `/knowledge-base/mcp` routed around the web-fragments gateway
 - [ ] A dry-run check on PRs to the registry (`image-name` empty)

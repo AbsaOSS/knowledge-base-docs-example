@@ -8,6 +8,21 @@ section: Reference
 
 User-facing changes per Knowledge Base release that this guide describes.
 
+## v1.4.0 — 2026-12-17
+
+- New optional **MCP server** lets AI agents search and read the Knowledge Base at
+  `/knowledge-base/mcp`; `build-image.yml` gains `mcp-image-name`, `python-index`,
+  `python-index-username`/`python-index-token` and an `mcp-image` output
+  ([MCP server](mcp.md), [Deployment](deployment.md), [Private networks](private-networks.md)).
+- `mcp` is now a reserved slug ([Manifest](manifest.md), [Registry](registry.md)).
+- Optional UI Watchtower **telemetry** and shell adapter for host shells, off by default:
+  `telemetry` input, `KB_TELEMETRY`, `KB_TELEMETRY_CONFIG`, `KB_SHELL_ADAPTER`
+  ([Telemetry](telemetry.md)).
+- The build writes `dist/_kb/pages.json` ([Building](building.md#output)).
+- nginx resolves client addresses from `X-Forwarded-For` behind private-range hops and
+  serves the MCP route ([Docker and nginx](docker-nginx.md)).
+- Same-page `#anchor` links keep working in web fragments ([Embedding](embedding.md)).
+
 ## v1.3.1 — 2026-11-06
 
 First release documented by this guide (initial sync), so the list below also covers

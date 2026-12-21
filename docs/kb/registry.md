@@ -59,7 +59,7 @@ display fields.
 | Field | Required | Description |
 |---|---|---|
 | `type` | yes | `"iframe"`. |
-| `slug` | yes | Lowercase kebab-case. |
+| `slug` | yes | Lowercase kebab-case. `mcp` is reserved and rejected. |
 | `url` | yes | Site to embed. Must not set `repo`, `prebuilt` or `localPath`. |
 | `name`, `description`, `icon`, `tags` | no | Catalog card content. |
 | `temporary` | no | Marks a stopgap; the build warns. |

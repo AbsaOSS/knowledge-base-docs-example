@@ -26,6 +26,12 @@ The `Dockerfile` copies `dist/` into the image and fails if `dist/index.html` or
 - Health check: `GET /healthz` returns `200 ok`, polled every 30 s.
 
 For building behind a TLS-intercepting proxy, see [Private networks](private-networks.md#ca-certificates).
+To also run the [MCP server](mcp.md), build its image from the same `dist/` with
+`docker build -f mcp-server/Dockerfile -t knowledge-base-mcp .`.
+
+nginx resolves the client address from `X-Forwarded-For` when the hop is in a private range
+(`10/8`, `172.16/12`, `192.168/16`), for the MCP rate limit and the access log. Keep the
+listener reachable only from your load balancer.
 
 ## Routes
 
@@ -35,7 +41,8 @@ For building behind a TLS-intercepting proxy, see [Private networks](private-net
 | `/knowledge-base/*` | The prefix is stripped and files resolve from the `dist/` root; directories serve `index.html`. |
 | `/__wf/knowledge-base/*` | The fragment asset prefix; stripped the same way. Used when [embedded](embedding.md). |
 | `/knowledge-base` | Internal rewrite to `/knowledge-base/` (no redirect, which would leak the internal address and cause mixed content behind HTTPS). |
-| `OPTIONS` | `204`. |
+| `/knowledge-base/mcp` (exact) | Proxied to the optional [MCP server](mcp.md) on `127.0.0.1:8081`; rate-limited, body capped at 64 KiB, `Cache-Control: no-store`, no nginx CORS headers (the server sends its own). |
+| `OPTIONS` | `204`, except for `/knowledge-base/mcp`, which the MCP server answers. |
 
 ## Caching
 
@@ -49,7 +56,7 @@ JavaScript, JSON, SVG and woff2 (not HTML).
 
 ## Headers
 
-Every response carries:
+Every response carries the following (the MCP route carries only the security headers, no CORS):
 
 | Header | Value |
 |---|---|
