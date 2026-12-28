@@ -156,6 +156,38 @@
           "order": 103,
           "section": "Docs Template"
         }
+      ],
+      "navigation": [
+        {
+          "title": "Overview",
+          "description": "What the Knowledge Base is and how to get started.",
+          "path": "docs/index.html",
+          "order": 1
+        },
+        {
+          "title": "Publishing",
+          "description": "Get your docs into the Knowledge Base.",
+          "path": "docs/kb/onboarding/index.html",
+          "order": 2
+        },
+        {
+          "title": "Hosting",
+          "description": "Run, deploy and connect your own Knowledge Base.",
+          "path": "docs/kb/registry/index.html",
+          "order": 3
+        },
+        {
+          "title": "Embedding",
+          "description": "Embed the Knowledge Base in a host app.",
+          "path": "docs/kb/embedding/index.html",
+          "order": 4
+        },
+        {
+          "title": "Template",
+          "description": "Use the MkDocs template behind this guide.",
+          "path": "docs/template/index.html",
+          "order": 5
+        }
       ]
     }
   ]
