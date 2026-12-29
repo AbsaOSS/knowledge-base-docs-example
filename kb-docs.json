@@ -19,12 +19,6 @@
           "order": 1
         },
         {
-          "title": "Test page",
-          "path": "docs/test-page/index.html",
-          "order": 6,
-          "section": "Playground"
-        },
-        {
           "title": "How it works",
           "path": "docs/kb/how-it-works/index.html",
           "order": 10,

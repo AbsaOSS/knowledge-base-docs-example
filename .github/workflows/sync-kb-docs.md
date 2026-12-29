@@ -173,7 +173,7 @@ The **Docs Template** section (`docs/template.md`, `docs/customising.md`,
 template. Do not restructure or rewrite it; only correct statements that
 contradict the target release (for example an action input or a contract rule),
 and link from the product pages to it where it helps ("this guide is built with
-the Docs Template"). Leave `docs/test-page.md` alone.
+the Docs Template").
 
 ### Writing rules
 
